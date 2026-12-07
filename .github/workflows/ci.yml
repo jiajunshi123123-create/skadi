@@ -33,3 +33,41 @@ jobs:
           TRANSFORMERS_OFFLINE: "1"
           HF_HUB_DISABLE_TELEMETRY: "1"
         run: python -m pytest tests -q
+
+  # 不调用模型。只把演示数据装进临时库，确认 gold SQL 能执行。
+  gold-sql:
+    runs-on: ubuntu-22.04
+    services:
+      mysql:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: demo-root-password-not-for-production
+          MARIADB_DATABASE: skadi_demo
+          MARIADB_USER: skadi_demo
+          MARIADB_PASSWORD: demo-only-password-not-for-production
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: python -m pip install "pymysql==1.2.4" "PyYAML==6.0.3"
+      - name: Load demo data and run gold SQL
+        env:
+          DEMO_MODE: "1"
+          DB_HOST: 127.0.0.1
+          DB_PORT: "3306"
+          DB_USER: skadi_demo
+          DB_PASSWORD: demo-only-password-not-for-production
+          DB_NAME: skadi_demo
+          EVAL_CASES_FILE: eval/cases.demo.yaml
+        run: |
+          python scripts/load_demo_data.py
+          python scripts/eval.py --gold-only

@@ -489,6 +489,15 @@ async def format_output(state: AgentState) -> dict:
                 gaps = analysis_plan['data_gaps']
                 gap_text = '; '.join(g['field'] for g in gaps[:3])
                 reply += f"\n\n⚠️ 数据缺口: {gap_text}"
+        plan_task = state.get('plan_task') if isinstance(state.get('plan_task'), dict) else {}
+        try:
+            from metrics.catalog import format_metric_banner
+
+            banner = format_metric_banner(plan_task.get('matched_metrics'))
+            if banner:
+                reply = banner + reply
+        except Exception:
+            logger.exception("[Orchestrator] 指标说明没有写入回复")
         # 缓存 id 要写回状态，不能跟自学习绑在同一个 try 里，否则经验库失败时候选行永远升不了级。
         query_result = state.get('query_result') or {}
         try:

@@ -1,6 +1,9 @@
 ﻿# Sensitive
 .env
 config/demo.env
+# 真实指标和真实评测用例不进公开仓库。演示文件是 metrics.demo.yaml / cases.demo.yaml。
+config/metrics.yaml
+eval/cases.yaml
 *.pem
 *.key
 
