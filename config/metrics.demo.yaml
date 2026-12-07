@@ -1,0 +1,100 @@
+# 演示库 skadi_demo 的指标定义。生产指标放在 gitignore 的 config/metrics.yaml，
+# 或用 METRICS_FILE 指向别的文件。不要把真实业务口径写进这个文件。
+
+table: demo_daily_metrics
+time_column: stat_date
+grain: day
+
+dimensions:
+  channel:
+    column: channel
+    label: 渠道
+    aliases: [渠道, 通道]
+    group_phrases: [各渠道, 按渠道, 分渠道]
+    values:
+      App: [App, app, APP]
+      网页: [网页]
+      小程序: [小程序]
+      渠道合作: [渠道合作]
+  region:
+    column: region
+    label: 区域
+    aliases: [区域, 地区]
+    group_phrases: [各区域, 按区域, 分区域, 各地区, 按地区]
+    values:
+      华东: [华东]
+      华北: [华北]
+      华南: [华南]
+      西部: [西部]
+  category:
+    column: category
+    label: 品类
+    aliases: [品类, 类目]
+    group_phrases: [各品类, 按品类, 分品类, 各类目]
+    values:
+      服饰: [服饰]
+      数码: [数码]
+      食品: [食品]
+      家居: [家居]
+  user_type:
+    column: user_type
+    label: 用户类型
+    aliases: [用户类型, 新老客]
+    group_phrases: [各用户类型, 按用户类型, 分用户类型, 按新老客]
+    values:
+      新客: [新客]
+      老客: [老客]
+
+metrics:
+  - name: dau
+    label: 日活
+    aliases: [日活, DAU, 日活跃]
+    description: 选定时间范围内的日活跃用户数合计
+    expression: SUM(dau)
+    result_name: dau
+    filters: []
+    dimensions: [channel, region, category, user_type]
+  - name: orders
+    label: 订单数
+    aliases: [订单数, 订单量, 订单]
+    description: 选定时间范围内的订单数合计
+    expression: SUM(orders)
+    result_name: orders
+    filters: []
+    dimensions: [channel, region, category, user_type]
+  - name: gmv
+    label: 成交额
+    aliases: [成交额, GMV, 销售额]
+    description: 选定时间范围内的成交额合计
+    expression: SUM(gmv)
+    result_name: gmv
+    filters: []
+    dimensions: [channel, region, category, user_type]
+  - name: aov
+    label: 客单价
+    aliases: [客单价, 笔单价]
+    description: 成交额除以订单数
+    expression: SUM(gmv) / NULLIF(SUM(orders), 0)
+    result_name: aov
+    filters: []
+    dimensions: [channel, region, category, user_type]
+  - name: new_dau
+    label: 新客日活
+    aliases: [新客日活, 新客活跃]
+    description: 新客的日活合计
+    expression: SUM(dau)
+    result_name: dau
+    filters:
+      - column: user_type
+        value: 新客
+    dimensions: [channel, region, category]
+  - name: returning_dau
+    label: 老客日活
+    aliases: [老客日活, 老客活跃]
+    description: 老客的日活合计
+    expression: SUM(dau)
+    result_name: dau
+    filters:
+      - column: user_type
+        value: 老客
+    dimensions: [channel, region, category]

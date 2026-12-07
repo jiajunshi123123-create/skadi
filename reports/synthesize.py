@@ -117,6 +117,10 @@ def _sources(parts: list) -> str:
         lines.append(
             f"- {part.get('purpose')}：返回 {result.get('row_count', facts.get('row_count', 0))} 行{span}。SQL：{sql}"
         )
+        matched = (part.get("plan") or {}).get("matched_metrics") or []
+        if matched:
+            names = "、".join(f"{item.get('label')}（{item.get('name')}）" for item in matched)
+            lines.append(f"  使用指标: {names}")
     return "\n".join(lines)
 
 

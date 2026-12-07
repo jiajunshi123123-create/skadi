@@ -90,6 +90,11 @@ def validate_entrypoint(name: str) -> None:
     missing = [item for item in required if _is_missing(item)]
     if missing:
         raise StartupConfigError(name, missing)
+    from metrics.catalog import metrics_errors
+
+    metric_problems = metrics_errors()
+    if metric_problems:
+        raise StartupConfigError(name, metric_problems)
 
 
 def require_entrypoint(name: str) -> None:

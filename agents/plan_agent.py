@@ -92,6 +92,20 @@ class PlanAgent:
         """
         system_content = self.system_prompt
 
+        # 指标层能确定口径时直接给出 SQL，后面执行仍会过 enforce_sql。
+        if not last_context:
+            try:
+                from metrics.catalog import compile_simple, get_catalog
+
+                catalog = get_catalog()
+                if catalog is not None:
+                    compiled = compile_simple(user_query, catalog)
+                    if compiled:
+                        logger.info("[PlanAgent] 指标层直接生成 SQL: %s", compiled.get("metrics"))
+                        return compiled
+            except Exception as exc:
+                logger.warning("[PlanAgent] 指标层编译失败，继续交给模型: %s", exc)
+
         # --- 历史经验检索：从自学习系统获取相关经验注入 prompt ---
         history_context = ""
         try:
@@ -133,6 +147,18 @@ class PlanAgent:
         if history_context:
             system_content += f"\n\n# 历史经验参考（优先复用高成熟度模式的SQL）\n{history_context}"
 
+        try:
+            from metrics.catalog import get_catalog, metric_prompt_block
+
+            catalog = get_catalog()
+            if catalog is not None:
+                block = metric_prompt_block(user_query, catalog)
+                if block:
+                    system_content += "\n\n" + block
+                    logger.info("[PlanAgent] 已注入指标约束")
+        except Exception as exc:
+            logger.warning("[PlanAgent] 指标约束注入失败: %s", exc)
+
         messages = [
             SystemMessage(content=system_content),
             HumanMessage(content=user_query),
@@ -143,7 +169,19 @@ class PlanAgent:
         content = response.content.strip()
         logger.debug(f"[PlanAgent] LLM原始输出: {content[:200]}...")
 
-        return self._parse_plan_task(content)
+        parsed = self._parse_plan_task(content)
+        if isinstance(parsed, dict) and "matched_metrics" not in parsed:
+            try:
+                from metrics.catalog import get_catalog, match_question
+
+                catalog = get_catalog()
+                if catalog is not None:
+                    matched = match_question(user_query, catalog)
+                    if matched:
+                        parsed["matched_metrics"] = matched
+            except Exception as exc:
+                logger.warning("[PlanAgent] 记录命中指标失败: %s", exc)
+        return parsed
 
     def _build_permission_prompt(self, user_role: dict) -> str:
         """构建权限提示上下文，注入到系统prompt"""

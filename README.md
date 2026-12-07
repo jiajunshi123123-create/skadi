@@ -132,6 +132,24 @@ Web、钉钉、飞书三个入口在启动时检查各自必需的变量。缺�
 
 样例报告（尖峰日、渠道合作下跌、缺数日）在 `docs/demo/`。图表使用仓库里的 `assets/fonts/NotoSansCJKsc-Regular.otf`。
 
+## 指标口径
+
+指标文件说明一张表上的指标叫什么、怎么聚合、能按哪些维度拆、时间列是哪一列。问题里出现别名时，简单的「指标 + 时间 + 维度」会直接编译成 SQL；说得更绕时，把同一条口径写进 SQL 生成提示，当作必须遵守的约束。两种结果都还要过角色的 `enforce_sql`。命中的指标会写在回复或报告里。
+
+仓库里只提交演示口径 `config/metrics.demo.yaml`。真实口径放到不会进 git 的 `config/metrics.yaml`，或用 `METRICS_FILE` 指向别的路径。文件不存在时不启用指标层；文件存在但格式不对时，启动直接失败。
+
+新增一个指标时，在文件的 `metrics` 下加一项：`name`、中文 `aliases`、`description`、`expression`（只允许聚合，或聚合除以 `NULLIF(聚合, 0)`）、`result_name`，以及允许的 `dimensions`。维度取值写在文件顶部的 `dimensions` 里，编译 SQL 时只会使用这些取值。
+
+## NL-to-SQL 评测
+
+演示用例如 `eval/cases.demo.yaml`，大约 60 条，问题和 gold SQL 都对着 `skadi_demo`。真实用例放到 gitignore 的 `eval/cases.yaml`，或设置 `EVAL_CASES_FILE`。
+
+`make eval` 对每条用例走和线上一样的 SQL 生成（指标层，然后才是模型），在演示库里执行生成的 SQL 和 gold SQL，比较结果集。行序默认不敏感；用例标了 `order_sensitive: true` 时才要求顺序一致。数值按相对误差比较。SQL 文本是否一致会另外记一笔。报告写到 `output/eval/`，包含总准确率、按标签的准确率和失败明细。
+
+`make eval-gold` 不调用模型，只检查 gold SQL 能不能执行。CI 里的 `gold-sql` 做这件事。默认的 pytest 不跑模型评测，只校验用例文件，并核对能确定编译的演示用例和 gold SQL 一致。
+
+评测库必须是 `DEMO_MODE=1` 且 `DB_NAME=skadi_demo`。先 `make demo` 把演示库拉起来，并准备可用的模型密钥，再跑 `make eval`。
+
 飞书上传图片和文件还需要在开放平台开通 `im:resource`，并发布版本。已有的发消息权限不够。
 | `DB_USER` | 请使用只有 `SELECT` 权限的账号 |
 

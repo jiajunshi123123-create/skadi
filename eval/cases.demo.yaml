@@ -1,0 +1,485 @@
+description: 演示库 skadi_demo 的自然语言到 SQL 用例。真实业务用例放在 gitignore 的 eval/cases.yaml，用 EVAL_CASES_FILE 指向它。
+cases:
+- id: dau_2026-11-25
+  question: 2026-11-25的日活是多少
+  gold_sql: SELECT SUM(dau) AS dau FROM demo_daily_metrics WHERE stat_date = '2026-11-25'
+  tags:
+    difficulty: easy
+    metric: dau
+    time_range: single_day
+  order_sensitive: false
+- id: orders_2026-11-25
+  question: 2026-11-25的订单数是多少
+  gold_sql: SELECT SUM(orders) AS orders FROM demo_daily_metrics WHERE stat_date = '2026-11-25'
+  tags:
+    difficulty: easy
+    metric: orders
+    time_range: single_day
+  order_sensitive: false
+- id: gmv_2026-11-25
+  question: 2026-11-25的成交额是多少
+  gold_sql: SELECT SUM(gmv) AS gmv FROM demo_daily_metrics WHERE stat_date = '2026-11-25'
+  tags:
+    difficulty: easy
+    metric: gmv
+    time_range: single_day
+  order_sensitive: false
+- id: dau_2026-09-15
+  question: 2026-09-15的日活是多少
+  gold_sql: SELECT SUM(dau) AS dau FROM demo_daily_metrics WHERE stat_date = '2026-09-15'
+  tags:
+    difficulty: easy
+    metric: dau
+    time_range: single_day
+  order_sensitive: false
+- id: orders_2026-09-15
+  question: 2026-09-15的订单数是多少
+  gold_sql: SELECT SUM(orders) AS orders FROM demo_daily_metrics WHERE stat_date = '2026-09-15'
+  tags:
+    difficulty: easy
+    metric: orders
+    time_range: single_day
+  order_sensitive: false
+- id: gmv_2026-09-15
+  question: 2026-09-15的成交额是多少
+  gold_sql: SELECT SUM(gmv) AS gmv FROM demo_daily_metrics WHERE stat_date = '2026-09-15'
+  tags:
+    difficulty: easy
+    metric: gmv
+    time_range: single_day
+  order_sensitive: false
+- id: dau_2026-08-21
+  question: 2026-08-21的日活是多少
+  gold_sql: SELECT SUM(dau) AS dau FROM demo_daily_metrics WHERE stat_date = '2026-08-21'
+  tags:
+    difficulty: medium
+    metric: dau
+    time_range: single_day
+  order_sensitive: false
+- id: orders_2026-08-21
+  question: 2026-08-21的订单数是多少
+  gold_sql: SELECT SUM(orders) AS orders FROM demo_daily_metrics WHERE stat_date = '2026-08-21'
+  tags:
+    difficulty: medium
+    metric: orders
+    time_range: single_day
+  order_sensitive: false
+- id: gmv_2026-08-21
+  question: 2026-08-21的成交额是多少
+  gold_sql: SELECT SUM(gmv) AS gmv FROM demo_daily_metrics WHERE stat_date = '2026-08-21'
+  tags:
+    difficulty: medium
+    metric: gmv
+    time_range: single_day
+  order_sensitive: false
+- id: dau_2026-07-08
+  question: 2026-07-08的日活是多少
+  gold_sql: SELECT SUM(dau) AS dau FROM demo_daily_metrics WHERE stat_date = '2026-07-08'
+  tags:
+    difficulty: medium
+    metric: dau
+    time_range: single_day
+  order_sensitive: false
+- id: orders_2026-07-08
+  question: 2026-07-08的订单数是多少
+  gold_sql: SELECT SUM(orders) AS orders FROM demo_daily_metrics WHERE stat_date = '2026-07-08'
+  tags:
+    difficulty: medium
+    metric: orders
+    time_range: single_day
+  order_sensitive: false
+- id: gmv_2026-07-08
+  question: 2026-07-08的成交额是多少
+  gold_sql: SELECT SUM(gmv) AS gmv FROM demo_daily_metrics WHERE stat_date = '2026-07-08'
+  tags:
+    difficulty: medium
+    metric: gmv
+    time_range: single_day
+  order_sensitive: false
+- id: aov_2026-11-25
+  question: 2026-11-25的客单价是多少
+  gold_sql: SELECT SUM(gmv) / NULLIF(SUM(orders), 0) AS aov FROM demo_daily_metrics WHERE stat_date = '2026-11-25'
+  tags:
+    difficulty: easy
+    metric: aov
+    time_range: single_day
+  order_sensitive: false
+- id: new_dau_2026-11-25
+  question: 2026-11-25的新客日活是多少
+  gold_sql: SELECT SUM(dau) AS dau FROM demo_daily_metrics WHERE stat_date = '2026-11-25' AND user_type = '新客'
+  tags:
+    difficulty: easy
+    metric: new_dau
+    time_range: single_day
+  order_sensitive: false
+- id: returning_dau_2026-11-25
+  question: 2026-11-25的老客日活是多少
+  gold_sql: SELECT SUM(dau) AS dau FROM demo_daily_metrics WHERE stat_date = '2026-11-25' AND user_type = '老客'
+  tags:
+    difficulty: easy
+    metric: returning_dau
+    time_range: single_day
+  order_sensitive: false
+- id: aov_2026-09-15
+  question: 2026-09-15的客单价是多少
+  gold_sql: SELECT SUM(gmv) / NULLIF(SUM(orders), 0) AS aov FROM demo_daily_metrics WHERE stat_date = '2026-09-15'
+  tags:
+    difficulty: easy
+    metric: aov
+    time_range: single_day
+  order_sensitive: false
+- id: new_dau_2026-09-15
+  question: 2026-09-15的新客日活是多少
+  gold_sql: SELECT SUM(dau) AS dau FROM demo_daily_metrics WHERE stat_date = '2026-09-15' AND user_type = '新客'
+  tags:
+    difficulty: easy
+    metric: new_dau
+    time_range: single_day
+  order_sensitive: false
+- id: returning_dau_2026-09-15
+  question: 2026-09-15的老客日活是多少
+  gold_sql: SELECT SUM(dau) AS dau FROM demo_daily_metrics WHERE stat_date = '2026-09-15' AND user_type = '老客'
+  tags:
+    difficulty: easy
+    metric: returning_dau
+    time_range: single_day
+  order_sensitive: false
+- id: dau_2026-11-01_2026-11-07
+  question: 2026-11-01到2026-11-07的日活
+  gold_sql: SELECT SUM(dau) AS dau FROM demo_daily_metrics WHERE stat_date >= '2026-11-01' AND stat_date <= '2026-11-07'
+  tags:
+    difficulty: medium
+    metric: dau
+    time_range: week
+  order_sensitive: false
+- id: orders_2026-11-01_2026-11-07
+  question: 2026-11-01到2026-11-07的订单数
+  gold_sql: SELECT SUM(orders) AS orders FROM demo_daily_metrics WHERE stat_date >= '2026-11-01' AND stat_date <= '2026-11-07'
+  tags:
+    difficulty: medium
+    metric: orders
+    time_range: week
+  order_sensitive: false
+- id: gmv_2026-11-01_2026-11-07
+  question: 2026-11-01到2026-11-07的成交额
+  gold_sql: SELECT SUM(gmv) AS gmv FROM demo_daily_metrics WHERE stat_date >= '2026-11-01' AND stat_date <= '2026-11-07'
+  tags:
+    difficulty: medium
+    metric: gmv
+    time_range: week
+  order_sensitive: false
+- id: dau_2026-10-01_2026-10-07
+  question: 2026-10-01到2026-10-07的日活
+  gold_sql: SELECT SUM(dau) AS dau FROM demo_daily_metrics WHERE stat_date >= '2026-10-01' AND stat_date <= '2026-10-07'
+  tags:
+    difficulty: medium
+    metric: dau
+    time_range: holiday
+  order_sensitive: false
+- id: orders_2026-10-01_2026-10-07
+  question: 2026-10-01到2026-10-07的订单数
+  gold_sql: SELECT SUM(orders) AS orders FROM demo_daily_metrics WHERE stat_date >= '2026-10-01' AND stat_date <= '2026-10-07'
+  tags:
+    difficulty: medium
+    metric: orders
+    time_range: holiday
+  order_sensitive: false
+- id: gmv_2026-10-01_2026-10-07
+  question: 2026-10-01到2026-10-07的成交额
+  gold_sql: SELECT SUM(gmv) AS gmv FROM demo_daily_metrics WHERE stat_date >= '2026-10-01' AND stat_date <= '2026-10-07'
+  tags:
+    difficulty: medium
+    metric: gmv
+    time_range: holiday
+  order_sensitive: false
+- id: dau_2026-08-20_2026-08-22
+  question: 2026-08-20到2026-08-22的日活
+  gold_sql: SELECT SUM(dau) AS dau FROM demo_daily_metrics WHERE stat_date >= '2026-08-20' AND stat_date <= '2026-08-22'
+  tags:
+    difficulty: medium
+    metric: dau
+    time_range: drop
+  order_sensitive: false
+- id: orders_2026-08-20_2026-08-22
+  question: 2026-08-20到2026-08-22的订单数
+  gold_sql: SELECT SUM(orders) AS orders FROM demo_daily_metrics WHERE stat_date >= '2026-08-20' AND stat_date <= '2026-08-22'
+  tags:
+    difficulty: medium
+    metric: orders
+    time_range: drop
+  order_sensitive: false
+- id: gmv_2026-08-20_2026-08-22
+  question: 2026-08-20到2026-08-22的成交额
+  gold_sql: SELECT SUM(gmv) AS gmv FROM demo_daily_metrics WHERE stat_date >= '2026-08-20' AND stat_date <= '2026-08-22'
+  tags:
+    difficulty: medium
+    metric: gmv
+    time_range: drop
+  order_sensitive: false
+- id: dau_by_channel_2026_11
+  question: 2026年11月各渠道的日活
+  gold_sql: SELECT channel, SUM(dau) AS dau FROM demo_daily_metrics WHERE stat_date >= '2026-11-01' AND stat_date < '2026-12-01' GROUP BY channel
+  tags:
+    difficulty: medium
+    metric: dau
+    time_range: month
+  order_sensitive: false
+- id: orders_by_channel_2026_11
+  question: 2026年11月各渠道的订单数
+  gold_sql: SELECT channel, SUM(orders) AS orders FROM demo_daily_metrics WHERE stat_date >= '2026-11-01' AND stat_date < '2026-12-01' GROUP BY channel
+  tags:
+    difficulty: medium
+    metric: orders
+    time_range: month
+  order_sensitive: false
+- id: gmv_by_channel_2026_11
+  question: 2026年11月各渠道的成交额
+  gold_sql: SELECT channel, SUM(gmv) AS gmv FROM demo_daily_metrics WHERE stat_date >= '2026-11-01' AND stat_date < '2026-12-01' GROUP BY channel
+  tags:
+    difficulty: medium
+    metric: gmv
+    time_range: month
+  order_sensitive: false
+- id: dau_by_region_2026_11
+  question: 2026年11月各区域的日活
+  gold_sql: SELECT region, SUM(dau) AS dau FROM demo_daily_metrics WHERE stat_date >= '2026-11-01' AND stat_date < '2026-12-01' GROUP BY region
+  tags:
+    difficulty: medium
+    metric: dau
+    time_range: month
+  order_sensitive: false
+- id: gmv_by_region_2026_08
+  question: 2026年8月各区域的成交额
+  gold_sql: SELECT region, SUM(gmv) AS gmv FROM demo_daily_metrics WHERE stat_date >= '2026-08-01' AND stat_date < '2026-09-01' GROUP BY region
+  tags:
+    difficulty: medium
+    metric: gmv
+    time_range: month
+  order_sensitive: false
+- id: orders_by_category_2026_11
+  question: 2026年11月各品类的订单数
+  gold_sql: SELECT category, SUM(orders) AS orders FROM demo_daily_metrics WHERE stat_date >= '2026-11-01' AND stat_date < '2026-12-01' GROUP BY category
+  tags:
+    difficulty: medium
+    metric: orders
+    time_range: month
+  order_sensitive: false
+- id: new_dau_by_channel_2026_11
+  question: 2026年11月各渠道的新客日活
+  gold_sql: SELECT channel, SUM(dau) AS dau FROM demo_daily_metrics WHERE stat_date >= '2026-11-01' AND stat_date < '2026-12-01' AND user_type = '新客' GROUP BY channel
+  tags:
+    difficulty: hard
+    metric: new_dau
+    time_range: month
+  order_sensitive: false
+- id: dau_app_2026_11_25
+  question: 2026-11-25 App的日活是多少
+  gold_sql: SELECT SUM(dau) AS dau FROM demo_daily_metrics WHERE stat_date = '2026-11-25' AND channel = 'App'
+  tags:
+    difficulty: hard
+    metric: dau
+    time_range: filtered
+  order_sensitive: false
+- id: gmv_app_2026_11_25
+  question: 2026-11-25 App的成交额是多少
+  gold_sql: SELECT SUM(gmv) AS gmv FROM demo_daily_metrics WHERE stat_date = '2026-11-25' AND channel = 'App'
+  tags:
+    difficulty: hard
+    metric: gmv
+    time_range: filtered
+  order_sensitive: false
+- id: orders_mini_2026_11_25
+  question: 2026-11-25 小程序的订单数是多少
+  gold_sql: SELECT SUM(orders) AS orders FROM demo_daily_metrics WHERE stat_date = '2026-11-25' AND channel = '小程序'
+  tags:
+    difficulty: hard
+    metric: orders
+    time_range: filtered
+  order_sensitive: false
+- id: dau_east_2026_11
+  question: 2026年11月华东的日活
+  gold_sql: SELECT SUM(dau) AS dau FROM demo_daily_metrics WHERE stat_date >= '2026-11-01' AND stat_date < '2026-12-01' AND region = '华东'
+  tags:
+    difficulty: hard
+    metric: dau
+    time_range: filtered
+  order_sensitive: false
+- id: dau_partner_drop
+  question: 2026-08-20到2026-08-22渠道合作的日活
+  gold_sql: SELECT SUM(dau) AS dau FROM demo_daily_metrics WHERE stat_date >= '2026-08-20' AND stat_date <= '2026-08-22' AND channel = '渠道合作'
+  tags:
+    difficulty: hard
+    metric: dau
+    time_range: filtered
+  order_sensitive: false
+- id: aov_digital_week
+  question: 2026-11-01到2026-11-07数码的客单价
+  gold_sql: SELECT SUM(gmv) / NULLIF(SUM(orders), 0) AS aov FROM demo_daily_metrics WHERE stat_date >= '2026-11-01' AND stat_date <= '2026-11-07' AND category = '数码'
+  tags:
+    difficulty: hard
+    metric: aov
+    time_range: filtered
+  order_sensitive: false
+- id: aov_food_spike
+  question: 2026-09-15食品的客单价是多少
+  gold_sql: SELECT SUM(gmv) / NULLIF(SUM(orders), 0) AS aov FROM demo_daily_metrics WHERE stat_date = '2026-09-15' AND category = '食品'
+  tags:
+    difficulty: hard
+    metric: aov
+    time_range: filtered
+  order_sensitive: false
+- id: dau_west_drop
+  question: 2026-08-20到2026-08-22西部的日活
+  gold_sql: SELECT SUM(dau) AS dau FROM demo_daily_metrics WHERE stat_date >= '2026-08-20' AND stat_date <= '2026-08-22' AND region = '西部'
+  tags:
+    difficulty: hard
+    metric: dau
+    time_range: filtered
+  order_sensitive: false
+- id: new_app_spike
+  question: 2026-09-15 App的新客日活是多少
+  gold_sql: SELECT SUM(dau) AS dau FROM demo_daily_metrics WHERE stat_date = '2026-09-15' AND user_type = '新客' AND channel = 'App'
+  tags:
+    difficulty: hard
+    metric: new_dau
+    time_range: filtered
+  order_sensitive: false
+- id: returning_east_week
+  question: 2026-11-01到2026-11-07华东的老客日活
+  gold_sql: SELECT SUM(dau) AS dau FROM demo_daily_metrics WHERE stat_date >= '2026-11-01' AND stat_date <= '2026-11-07' AND user_type = '老客' AND region = '华东'
+  tags:
+    difficulty: hard
+    metric: returning_dau
+    time_range: filtered
+  order_sensitive: false
+- id: dau_App_day
+  question: 2026-11-25 App的日活是多少
+  gold_sql: SELECT SUM(dau) AS dau FROM demo_daily_metrics WHERE stat_date = '2026-11-25' AND channel = 'App'
+  tags:
+    difficulty: easy
+    metric: dau
+    time_range: single_day
+  order_sensitive: false
+- id: dau_网页_day
+  question: 2026-11-25 网页的日活是多少
+  gold_sql: SELECT SUM(dau) AS dau FROM demo_daily_metrics WHERE stat_date = '2026-11-25' AND channel = '网页'
+  tags:
+    difficulty: easy
+    metric: dau
+    time_range: single_day
+  order_sensitive: false
+- id: dau_小程序_day
+  question: 2026-11-25 小程序的日活是多少
+  gold_sql: SELECT SUM(dau) AS dau FROM demo_daily_metrics WHERE stat_date = '2026-11-25' AND channel = '小程序'
+  tags:
+    difficulty: easy
+    metric: dau
+    time_range: single_day
+  order_sensitive: false
+- id: dau_渠道合作_day
+  question: 2026-11-25 渠道合作的日活是多少
+  gold_sql: SELECT SUM(dau) AS dau FROM demo_daily_metrics WHERE stat_date = '2026-11-25' AND channel = '渠道合作'
+  tags:
+    difficulty: easy
+    metric: dau
+    time_range: single_day
+  order_sensitive: false
+- id: orders_华东_spike
+  question: 2026-09-15 华东的订单数是多少
+  gold_sql: SELECT SUM(orders) AS orders FROM demo_daily_metrics WHERE stat_date = '2026-09-15' AND region = '华东'
+  tags:
+    difficulty: medium
+    metric: orders
+    time_range: single_day
+  order_sensitive: false
+- id: orders_华北_spike
+  question: 2026-09-15 华北的订单数是多少
+  gold_sql: SELECT SUM(orders) AS orders FROM demo_daily_metrics WHERE stat_date = '2026-09-15' AND region = '华北'
+  tags:
+    difficulty: medium
+    metric: orders
+    time_range: single_day
+  order_sensitive: false
+- id: orders_华南_spike
+  question: 2026-09-15 华南的订单数是多少
+  gold_sql: SELECT SUM(orders) AS orders FROM demo_daily_metrics WHERE stat_date = '2026-09-15' AND region = '华南'
+  tags:
+    difficulty: medium
+    metric: orders
+    time_range: single_day
+  order_sensitive: false
+- id: orders_西部_spike
+  question: 2026-09-15 西部的订单数是多少
+  gold_sql: SELECT SUM(orders) AS orders FROM demo_daily_metrics WHERE stat_date = '2026-09-15' AND region = '西部'
+  tags:
+    difficulty: medium
+    metric: orders
+    time_range: single_day
+  order_sensitive: false
+- id: dau_daily_last_week
+  question: 2026-11-19到2026-11-25按日的日活
+  gold_sql: SELECT stat_date, SUM(dau) AS dau FROM demo_daily_metrics WHERE stat_date >= '2026-11-19' AND stat_date <= '2026-11-25' GROUP BY stat_date
+  tags:
+    difficulty: medium
+    metric: dau
+    time_range: week
+  order_sensitive: false
+- id: dau_by_channel_spike_day
+  question: 2026-09-15各渠道的日活
+  gold_sql: SELECT channel, SUM(dau) AS dau FROM demo_daily_metrics WHERE stat_date = '2026-09-15' GROUP BY channel
+  tags:
+    difficulty: medium
+    metric: dau
+    time_range: single_day
+  order_sensitive: false
+- id: dau_yesterday
+  question: 昨天的日活是多少
+  gold_sql: SELECT SUM(dau) AS dau FROM demo_daily_metrics WHERE stat_date >= DATE_SUB(CURRENT_DATE(), INTERVAL 1 DAY) AND stat_date < CURRENT_DATE()
+  tags:
+    difficulty: easy
+    metric: dau
+    time_range: relative
+  order_sensitive: false
+- id: gmv_last_7
+  question: 最近7天的成交额
+  gold_sql: SELECT SUM(gmv) AS gmv FROM demo_daily_metrics WHERE stat_date >= DATE_SUB(CURRENT_DATE(), INTERVAL 7 DAY) AND stat_date <= CURRENT_DATE()
+  tags:
+    difficulty: easy
+    metric: gmv
+    time_range: relative
+  order_sensitive: false
+- id: orders_this_month_by_channel
+  question: 本月各渠道的订单数
+  gold_sql: SELECT channel, SUM(orders) AS orders FROM demo_daily_metrics WHERE stat_date >= DATE_FORMAT(CURRENT_DATE(), '%Y-%m-01') AND stat_date < DATE_ADD(DATE_FORMAT(CURRENT_DATE(), '%Y-%m-01'), INTERVAL 1 MONTH) GROUP BY channel
+  tags:
+    difficulty: medium
+    metric: orders
+    time_range: relative
+  order_sensitive: false
+- id: llm_busy_day
+  question: 2026-09-15 那天是不是特别忙
+  gold_sql: SELECT SUM(dau) AS dau FROM demo_daily_metrics WHERE stat_date = '2026-09-15'
+  tags:
+    difficulty: hard
+    metric: dau
+    time_range: single_day
+  order_sensitive: false
+  needs_llm: true
+- id: llm_partner_drop
+  question: 渠道合作在八月下旬是不是掉下去了
+  gold_sql: SELECT SUM(dau) AS dau FROM demo_daily_metrics WHERE stat_date >= '2026-08-20' AND stat_date <= '2026-08-22' AND channel = '渠道合作'
+  tags:
+    difficulty: hard
+    metric: dau
+    time_range: drop
+  order_sensitive: false
+  needs_llm: true
+- id: llm_holiday_region
+  question: 十一期间哪个地方卖得最好
+  gold_sql: SELECT region, SUM(gmv) AS gmv FROM demo_daily_metrics WHERE stat_date >= '2026-10-01' AND stat_date <= '2026-10-07' GROUP BY region ORDER BY gmv DESC LIMIT 1
+  tags:
+    difficulty: hard
+    metric: gmv
+    time_range: holiday
+  order_sensitive: true
+  needs_llm: true
